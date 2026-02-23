@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Chatbot</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #4e73df, #1cc88a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chat-container {
+            width: 350px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: #4e73df;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .chat-box {
+            height: 300px;
+            padding: 10px;
+            overflow-y: auto;
+            font-size: 14px;
+        }
+
+        .user, .bot {
+            margin: 8px 0;
+            padding: 8px;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+
+        .user {
+            background: #d1ecf1;
+            align-self: flex-end;
+            text-align: right;
+        }
+
+        .bot {
+            background: #f8d7da;
+            align-self: flex-start;
+        }
+
+        .input-area {
+            display: flex;
+            padding: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin-left: 5px;
+            border: none;
+            border-radius: 8px;
+            background: #4e73df;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2e59d9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">🤖 AI Chatbot</div>
+    <div class="chat-box" id="chatBox"></div>
+
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Type a message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+function sendMessage() {
+    let input = document.getElementById("userInput").value;
+    if (input === "") return;
+
+    let chatBox = document.getElementById("chatBox");
+
+    // Show user message
+    chatBox.innerHTML += "<div class='user'>" + input + "</div>";
+
+    let response = getBotResponse(input.toLowerCase());
+
+    // Show bot reply
+    setTimeout(() => {
+        chatBox.innerHTML += "<div class='bot'>" + response + "</div>";
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }, 500);
+
+    document.getElementById("userInput").value = "";
+}
+
+function getBotResponse(input) {
+    if (input.includes("hello") || input.includes("hi")) {
+        return "Hello 👋 How can I help you?";
+    }
+    else if (input.includes("your name")) {
+        return "I am a simple AI Chatbot.";
+    }
+    else if (input.includes("how are you")) {
+        return "I am fine 😊 What about you?";
+    }
+    else if (input.includes("bye")) {
+        return "Goodbye! Have a nice day 👋";
+    }
+    else if (input.includes("help")) {
+        return "Sure! You can ask me about my name, how I am, or just say hi!";
+    }
+    else if (input.includes("what is ai")) {
+        return "AI stands for Artificial Intelligence, which is the simulation of human intelligence in machines.";
+    }
+    else if (input.includes("who created you")) {
+        return " I was created by a developer using JavaScript.";
+    }
+    else {
+        return "Sorry, I don't understand that.";
+    }
+}
+</script>
+
+</body>
+</html>
